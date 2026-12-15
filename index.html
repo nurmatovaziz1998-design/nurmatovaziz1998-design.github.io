@@ -169,7 +169,7 @@ async function load(){
   const id=++req,sel=$("city").value;let loc,note="";
   posP=getPos();
   if(sel==="gps"){
-    const sv=get("gpspos");cur="gps";TZ=sv?sv.tz:devTz();
+    const sv=get("gpspos");cur="gps";TZ=sv?sv.tz:devTz();loadedDay=nowTk().toDateString();
     showTimes(cur);showWeather(get("w:gps"));
     const p=await posP;if(id!==req)return;
     if(p){loc={...p,tz:devTz()};put("gpspos",loc)}else loc=sv;
